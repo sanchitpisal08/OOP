@@ -1,42 +1,52 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 using namespace std;
 
-// Class Template
-template <typename T>
-class Data
-{
-private:
-    T value;
-
-public:
-    // Constructor
-    Data(T v)
-    {
-        value = v;
-    }
-
-    // Display Function
-    void display()
-    {
-        cout << "Stored Value: " << value << endl;
-    }
-};
-
 int main()
 {
-    // Storing Integer Value
-    Data<int> d1(100);
+int roll;
+string name;
+float marks;
 
-    // Storing Decimal Value
-    Data<double> d2(95.75);
+// Writing student details into a file
+ofstream file("student.txt", ios::app);
 
-    // Storing Text Value
-    Data<string> d3("Computer Science");
+cout << "Enter Roll Number: ";
+cin >> roll;
 
-    d1.display();
-    d2.display();
-    d3.display();
+cout << "Enter Student Name: ";
+cin >> ws;
+getline(cin, name);
 
-    return 0;
+cout << "Enter Marks: ";
+cin >> marks;
+
+file << roll << endl;
+file << name << endl;
+file << marks << endl;
+
+file.close();
+
+cout << "\nStudent record saved successfully!" << endl;
+
+// Reading student details from the file
+ifstream readFile("student.txt");
+
+cout << "\nStudent Records:" << endl;
+
+while (readFile >> roll)
+{
+readFile >> ws;
+getline(readFile, name);
+readFile >> marks;
+
+cout << "\nRoll Number: " << roll;
+cout << "\nName: " << name;
+cout << "\nMarks: " << marks << endl;
+}
+
+readFile.close();
+
+return 0;
 }
