@@ -3,50 +3,86 @@
 #include <string>
 using namespace std;
 
-int main()
+void addEmployee()
 {
-int roll;
-string name;
-float marks;
+    string id, name, department, designation;
 
-// Writing student details into a file
-ofstream file("student.txt", ios::app);
+    cout << "Enter employee ID: ";
+    getline(cin, id);
 
-cout << "Enter Roll Number: ";
-cin >> roll;
+    cout << "Enter full name: ";
+    getline(cin, name);
 
-cout << "Enter Student Name: ";
-cin >> ws;
-getline(cin, name);
+    cout << "Enter department: ";
+    getline(cin, department);
 
-cout << "Enter Marks: ";
-cin >> marks;
+    cout << "Enter designation: ";
+    getline(cin, designation);
 
-file << roll << endl;
-file << name << endl;
-file << marks << endl;
+    ofstream file("employee_details.txt", ios::app);
 
-file.close();
+    if (!file)
+    {
+        cout << "Could not open the file for writing.\n";
+        return;
+    }
 
-cout << "\nStudent record saved successfully!" << endl;
+    file << id << " | " << name << " | "
+         << department << " | " << designation << '\n';
 
-// Reading student details from the file
-ifstream readFile("student.txt");
+    file.close();
 
-cout << "\nStudent Records:" << endl;
-
-while (readFile >> roll)
-{
-readFile >> ws;
-getline(readFile, name);
-readFile >> marks;
-
-cout << "\nRoll Number: " << roll;
-cout << "\nName: " << name;
-cout << "\nMarks: " << marks << endl;
+    if (file)
+        cout << "Employee record saved.\n";
+    else
+        cout << "Could not save the record.\n";
 }
 
-readFile.close();
+void displayEmployees()
+{
+    ifstream file("employee_details.txt");
 
-return 0;
+    if (!file)
+    {
+        cout << "Could not open the employee file. Add a record first.\n";
+        return;
+    }
+
+    cout << "\nID | Name | Department | Designation\n";
+
+    string line;
+
+    while (getline(file, line))
+    {
+        cout << line << '\n';
+    }
+
+    file.close();
+}
+
+int main()
+{
+    string choice;
+
+    while (true)
+    {
+        cout << "\n1. Add employee\n"
+             << "2. Display employees\n"
+             << "3. Exit\n"
+             << "Enter your choice: ";
+
+        if (!getline(cin, choice) || choice == "3")
+            break;
+
+        if (choice == "1")
+            addEmployee();
+
+        else if (choice == "2")
+            displayEmployees();
+
+        else
+            cout << "Please enter 1, 2, or 3.\n";
+    }
+
+    return 0;
 }
